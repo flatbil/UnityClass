@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Unity Game Dev Class — Scripts & Guide</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: Arial, sans-serif; background: #1e1e1e; color: #d4d4d4; padding: 20px; max-width: 960px; margin: 0 auto; }
+  h1 { color: #ffffff; text-align: center; font-size: 28px; margin-bottom: 4px; }
+  h2 { color: #569cd6; border-bottom: 2px solid #569cd6; padding-bottom: 6px; margin-top: 50px; font-size: 20px; }
+  h3 { color: #9cdcfe; margin-top: 20px; }
+  p, li { line-height: 1.6; }
+  ol, ul { padding-left: 22px; }
+  ol li, ul li { margin-bottom: 5px; }
+  code { background: #2d2d2d; padding: 2px 6px; border-radius: 3px; font-family: Consolas, monospace; font-size: 13px; color: #ce9178; }
+
+  /* Version callout boxes */
+  .v5 { background: #2a2000; border-left: 4px solid #f0a500; padding: 10px 14px; border-radius: 4px; margin: 10px 0; }
+  .v5::before { content: "Unity 5  "; font-weight: bold; color: #f0a500; }
+  .v6 { background: #001a2a; border-left: 4px solid #4ec9b0; padding: 10px 14px; border-radius: 4px; margin: 10px 0; }
+  .v6::before { content: "Unity 6  "; font-weight: bold; color: #4ec9b0; }
+  .both { background: #1a1a2a; border-left: 4px solid #888; padding: 10px 14px; border-radius: 4px; margin: 10px 0; }
+  .warn { background: #2a0000; border-left: 4px solid #f44747; padding: 10px 14px; border-radius: 4px; margin: 10px 0; }
+  .warn::before { content: "Watch Out  "; font-weight: bold; color: #f44747; }
+  .tip { background: #002a00; border-left: 4px solid #6a9955; padding: 10px 14px; border-radius: 4px; margin: 10px 0; }
+  .tip::before { content: "Tip  "; font-weight: bold; color: #6a9955; }
+
+  /* Script boxes */
+  .script-block { margin-bottom: 40px; background: #252526; border-radius: 8px; padding: 20px; }
+  textarea {
+    width: 100%; background: #0d0d0d; color: #d4d4d4;
+    border: 1px solid #444; border-radius: 4px; padding: 12px;
+    font-family: Consolas, "Courier New", monospace; font-size: 13px;
+    resize: vertical; line-height: 1.5;
+  }
+  .copy-btn { margin-top: 8px; padding: 8px 20px; background: #0e639c; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; }
+  .copy-btn:hover { background: #1177bb; }
+  .copy-btn.copied { background: #3a8a3a; }
+
+  /* Error table */
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+  th { background: #2d2d2d; color: #9cdcfe; padding: 8px 10px; text-align: left; border: 1px solid #444; }
+  td { padding: 8px 10px; border: 1px solid #333; vertical-align: top; }
+  tr:nth-child(even) td { background: #252526; }
+
+  hr { border: none; border-top: 1px solid #333; margin: 50px 0; }
+  .subtitle { text-align: center; color: #888; margin-bottom: 30px; font-size: 14px; }
+  .step-num { display: inline-block; background: #569cd6; color: #000; font-weight: bold; border-radius: 50%; width: 26px; height: 26px; text-align: center; line-height: 26px; margin-right: 8px; font-size: 14px; }
+</style>
+</head>
+<body>
+
+<h1>Unity Game Dev — Build Guide &amp; Scripts</h1>
+<p class="subtitle">William Almond &bull; Olympic College &bull; Keep this tab open while you work in Unity</p>
+
+<!-- ============================================================ -->
+<h2>Before You Start — Check Your Unity Version</h2>
+
+<p>In Unity, go to <code>Help &gt; About Unity</code>. The version number appears at the top.</p>
+
+<div class="v5">The Unity 5 interface looks slightly different from the screenshots in today's slides. The functionality is the same — menu names and button locations are very similar. Notes throughout this guide will flag any differences.</div>
+<div class="v6">Unity 6 is the version shown in today's slides. Follow the main instructions unless a Unity 5 note applies to you.</div>
+<div class="warn">If Unity asks to "Upgrade" or "Convert" a project when opening it, click <strong>Cancel</strong>. This is a version mismatch. Start a fresh project instead.</div>
+
+<!-- ============================================================ -->
+<h2><span class="step-num">1</span> Create a New Project</h2>
+
+<div class="v5">
+  Open Unity. Click <strong>New</strong>. Name your project, select <strong>3D</strong> as the template, and click <strong>Create project</strong>.
+</div>
+<div class="v6">
+  Open Unity Hub. Click <strong>New project</strong>. Select the <strong>3D (Built-In Render Pipeline)</strong> template — <em>not</em> "Universal 3D". Name your project and click <strong>Create project</strong>.
+  <br><br>
+  <strong>Why?</strong> The Universal (URP) template uses a different rendering system. The Built-In pipeline is simpler and works the same as Unity 5.
+</div>
+
+<div class="tip">Name your project something simple like <strong>CoinGame</strong> with no spaces. Spaces in project names can cause path errors on some machines.</div>
+
+<!-- ============================================================ -->
+<h2><span class="step-num">2</span> Set Up Your Script Editor</h2>
+
+<p>When you double-click a script, Unity opens it in an external editor. Let's make sure it opens in something usable.</p>
+
+<p>Go to <code>Edit &gt; Preferences &gt; External Tools</code> and check the <strong>External Script Editor</strong> dropdown.</p>
+
+<div class="v5">Your editor is likely <strong>MonoDevelop</strong>. This works fine — use it.</div>
+<div class="v6">Your editor is likely <strong>Visual Studio</strong> or <strong>Visual Studio Code</strong>. Either works. If neither is available, you can change it to <strong>Open by file extension</strong> and use Notepad.</div>
+<div class="tip">If using Notepad: be extra careful with spelling and semicolons. Every character matters in C#.</div>
+
+<!-- ============================================================ -->
+<h2><span class="step-num">3</span> Set Up the Scene</h2>
+
+<h3>Create the Floor</h3>
+<ol>
+  <li>In the top menu: <code>GameObject &gt; 3D Object &gt; Plane</code></li>
+  <li>In the Inspector, rename it <strong>Plane</strong></li>
+  <li>Set its Position to <code>X: 0, Y: 0, Z: 0</code></li>
+  <li>Set its Scale to <code>X: 3, Y: 1, Z: 3</code> to make it bigger</li>
+</ol>
+
+<h3>Create the Player</h3>
+<ol>
+  <li><code>GameObject &gt; 3D Object &gt; Sphere</code></li>
+  <li>Rename it <strong>Player</strong></li>
+  <li>Set Position to <code>X: 0, Y: 1, Z: 0</code> (so it sits above the floor)</li>
+  <li>Add a Rigidbody: with Player selected, go to <code>Component &gt; Physics &gt; Rigidbody</code></li>
+  <li><strong>Tag the Player:</strong> At the top of the Inspector, click the <strong>Tag</strong> dropdown and select <strong>Player</strong>. (The coin script needs this to know what it collided with.)</li>
+</ol>
+
+<h3>Create a Coin</h3>
+<ol>
+  <li><code>GameObject &gt; 3D Object &gt; Cylinder</code></li>
+  <li>Rename it <strong>Coin</strong></li>
+  <li>Set Scale to <code>X: 0.5, Y: 0.05, Z: 0.5</code> to flatten it into a coin shape</li>
+  <li>Position it somewhere on the plane, e.g. <code>X: 3, Y: 0.5, Z: 3</code></li>
+  <li>On the Capsule Collider component, check <strong>Is Trigger</strong></li>
+</ol>
+
+<div class="warn">Make sure the Player has a Rigidbody <em>and</em> a Collider (the default Sphere Collider is fine). The Coin needs <strong>Is Trigger</strong> checked. Without these, collision detection will not work.</div>
+
+<div class="v6">
+  Unity 6 default scenes include a <strong>Global Volume</strong> object in the Hierarchy. You can ignore it — it's just a lighting effect and won't affect your scripts.
+</div>
+
+<!-- ============================================================ -->
+<h2><span class="step-num">4</span> Player Movement Script</h2>
+<p>Controls: <strong>WASD / Arrow Keys</strong> to move, <strong>Spacebar</strong> to jump.</p>
+
+<div class="script-block">
+  <p><strong>Setup:</strong></p>
+  <ol>
+    <li>In the Project window: <code>Assets &gt; Create &gt; C# Script</code></li>
+    <li>Name it exactly <strong>PlayerMovement</strong> (capital P and M, no spaces)</li>
+    <li>Double-click it to open in your editor</li>
+    <li>Select all existing code and delete it, then paste the code below</li>
+    <li>Save (<code>Ctrl+S</code>), then go back to Unity</li>
+    <li>Drag the <strong>PlayerMovement</strong> script onto your <strong>Player</strong> object in the Hierarchy</li>
+  </ol>
+  <div class="warn">The script filename <em>must</em> match the class name inside it (<code>PlayerMovement</code>). If they don't match, Unity will give a "class name does not match file name" error and the script won't attach.</div>
+  <textarea id="s1" rows="35">using UnityEngine;
+
+public class PlayerMovement : MonoBehaviour
+{
+    public float speed = 5f;
+    public float jumpForce = 5f;
+    private Rigidbody rb;
+    private bool isGrounded = true;
+
+    void Start()
+    {
+        rb = GetComponent<Rigidbody>();
+    }
+
+    void Update()
+    {
+        float moveHorizontal = Input.GetAxis("Horizontal");
+        float moveVertical = Input.GetAxis("Vertical");
+
+        Vector3 movement = new Vector3(moveHorizontal, 0.0f, moveVertical);
+        transform.Translate(movement * speed * Time.deltaTime);
+
+        if (Input.GetButtonDown("Jump") && isGrounded)
+        {
+            rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
+            isGrounded = false;
+        }
+    }
+
+    void OnCollisionEnter(Collision collision)
+    {
+        // Reset jump when landing on anything
+        isGrounded = true;
+    }
+}
+</textarea>
+  <button class="copy-btn" onclick="copyScript('s1',this)">Copy Script</button>
+</div>
+
+<div class="v6">
+  If pressing movement keys does nothing and you see a message in the Console about the Input System, go to:
+  <code>Edit &gt; Project Settings &gt; Player &gt; Other Settings &gt; Active Input Handling</code>
+  and change it to <strong>Input Manager (Old)</strong> or <strong>Both</strong>. Click OK and wait for Unity to reload.
+</div>
+
+<!-- ============================================================ -->
+<h2><span class="step-num">5</span> Coin Script</h2>
+<p>The coin spins, and disappears when the player touches it, adding to the score.</p>
+
+<div class="script-block">
+  <p><strong>Setup:</strong></p>
+  <ol>
+    <li>Create a C# Script named exactly <strong>Coin</strong></li>
+    <li>Paste the code below into it and save</li>
+    <li>Drag the <strong>Coin</strong> script onto your <strong>Coin</strong> object in the Hierarchy</li>
+    <li>In the Inspector you will see a <strong>Rotation Speed</strong> field — set it to <code>2</code></li>
+    <li>Make sure the Coin's Collider has <strong>Is Trigger</strong> checked</li>
+    <li>Make sure the Player object has the <strong>Player</strong> tag set</li>
+  </ol>
+  <div class="tip">Once the Coin is set up, duplicate it to make more coins: select the Coin in the Hierarchy, press <code>Ctrl+D</code>, and move the copy to a new position.</div>
+  <textarea id="s2" rows="25">using UnityEngine;
+
+public class Coin : MonoBehaviour
+{
+    public int coinValue = 1;
+    public float rotationSpeed = 2f;
+
+    void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            ScoreManager[] scoreManager = FindObjectsOfType<ScoreManager>();
+            scoreManager[0].AddScore(coinValue);
+            Destroy(gameObject);
+        }
+    }
+
+    void FixedUpdate()
+    {
+        transform.Rotate(0, rotationSpeed, 0);
+    }
+}
+</textarea>
+  <button class="copy-btn" onclick="copyScript('s2',this)">Copy Script</button>
+</div>
+
+<div class="warn">
+  <strong>Common error:</strong> <code>NullReferenceException</code> when touching a coin. This almost always means the ScoreManager script is not attached to any object in the scene, or the object is not named / set up yet. Set up the ScoreManager (Step 6) before testing coin collection.
+</div>
+
+<!-- ============================================================ -->
+<h2><span class="step-num">6</span> Set Up the UI (Score Text &amp; Win Text)</h2>
+
+<p>Before writing the ScoreManager script, we need the UI objects it references.</p>
+
+<h3>Create the Canvas &amp; Score Text</h3>
+
+<div class="v5">
+  <code>GameObject &gt; UI &gt; Text</code><br>
+  This creates a Canvas automatically and adds a Text object inside it. Rename the Text object <strong>ScoreText</strong>.
+</div>
+<div class="v6">
+  <code>GameObject &gt; UI &gt; Legacy &gt; Text</code><br>
+  <strong>Important:</strong> Use <em>Legacy &gt; Text</em>, not the default "Text (TMP)". The ScoreManager script uses the older Text component which works in both Unity 5 and 6. If you accidentally create a TMP Text, delete it and try again using the Legacy path.
+</div>
+
+<ol>
+  <li>Rename the Text object <strong>ScoreText</strong></li>
+  <li>In the Inspector, set the Text field to <code>Score: 0</code></li>
+  <li>Set Font Size to <code>24</code></li>
+  <li>Set Color to white so it's visible</li>
+  <li>Position it in the top-left corner using the Rect Transform</li>
+</ol>
+
+<h3>Create the Win Text</h3>
+<div class="v5"><code>GameObject &gt; UI &gt; Text</code> — create another Text inside the same Canvas.</div>
+<div class="v6"><code>GameObject &gt; UI &gt; Legacy &gt; Text</code></div>
+<ol>
+  <li>Rename it <strong>WinText</strong></li>
+  <li>Set the Text field to <code>YOU WIN!</code></li>
+  <li>Make it large — Font Size <code>60</code> or bigger</li>
+  <li>Center it on the screen</li>
+  <li>We will hide it in code, but you can also uncheck the checkbox next to its name in the Inspector to hide it for now</li>
+</ol>
+
+<!-- ============================================================ -->
+<h2><span class="step-num">7</span> Score Manager Script</h2>
+<p>Tracks the score, updates the display, and triggers the win screen.</p>
+
+<div class="script-block">
+  <p><strong>Setup:</strong></p>
+  <ol>
+    <li>Create a C# Script named exactly <strong>ScoreManager</strong></li>
+    <li>Paste the code below into it and save</li>
+    <li><code>GameObject &gt; Create Empty</code> — rename it <strong>ScoreManager</strong></li>
+    <li>Drag the <strong>ScoreManager</strong> script onto that empty object</li>
+    <li>With ScoreManager selected in the Hierarchy, look at the Inspector:
+      <ul>
+        <li>Drag the <strong>ScoreText</strong> UI object into the <strong>Score Text</strong> slot</li>
+        <li>Drag the <strong>WinText</strong> UI object into the <strong>Win Text</strong> slot</li>
+      </ul>
+    </li>
+  </ol>
+  <div class="warn">If the Score Text or Win Text slots are missing from the Inspector after attaching the script, there is likely a compile error. Check the Console window at the bottom for red errors.</div>
+  <textarea id="s3" rows="38">using UnityEngine;
+using UnityEngine.UI;
+
+public class ScoreManager : MonoBehaviour
+{
+    public static int score = 0;
+    public Text scoreText;
+    public GameObject winText;
+
+    void Start()
+    {
+        score = 0;
+        winText.SetActive(false);
+        UpdateScoreText();
+    }
+
+    public void AddScore(int amount)
+    {
+        score += amount;
+        UpdateScoreText();
+    }
+
+    void UpdateScoreText()
+    {
+        scoreText.text = "Score: " + score;
+        CheckWinCondition();
+    }
+
+    public void CheckWinCondition()
+    {
+        if (score >= 1)
+        {
+            winText.SetActive(true);
+        }
+    }
+}
+</textarea>
+  <button class="copy-btn" onclick="copyScript('s3',this)">Copy Script</button>
+</div>
+
+<div class="tip">The win condition is set to <code>score >= 1</code> right now — you win after collecting just one coin. Once everything is working, change the <code>1</code> to match the number of coins in your scene.</div>
+<div class="v6">
+  If you see an error like <code>The type or namespace name 'Text' could not be found</code> — make sure you used <strong>Legacy &gt; Text</strong> when creating the UI element, and that <code>using UnityEngine.UI;</code> is at the top of the script.
+</div>
+
+<!-- ============================================================ -->
+<h2><span class="step-num">8</span> Menu Toggle Script</h2>
+<p>Press <strong>M</strong> to show/hide a pause menu panel.</p>
+
+<div class="script-block">
+  <p><strong>Setup:</strong></p>
+  <ol>
+    <li>First, create a menu panel: <code>GameObject &gt; UI &gt; Panel</code> inside your Canvas. Rename it <strong>MenuPanel</strong>. Add a Text object inside it that says "PAUSED" or similar.</li>
+    <li>Create a C# Script named exactly <strong>MenuToggle</strong></li>
+    <li>Paste the code below and save</li>
+    <li><code>GameObject &gt; Create Empty</code> — rename it <strong>MenuToggle</strong></li>
+    <li>Drag the <strong>MenuToggle</strong> script onto that empty object</li>
+    <li>Drag your <strong>MenuPanel</strong> UI object into the <strong>Menu Panel</strong> slot in the Inspector</li>
+  </ol>
+  <textarea id="s4" rows="28">using UnityEngine;
+
+public class MenuToggle : MonoBehaviour
+{
+    public GameObject menuPanel;
+    private bool isMenuActive = false;
+
+    void Start()
+    {
+        menuPanel.SetActive(false);
+    }
+
+    void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.M))
+        {
+            ToggleMenu();
+        }
+    }
+
+    void ToggleMenu()
+    {
+        isMenuActive = !isMenuActive;
+        menuPanel.SetActive(isMenuActive);
+    }
+}
+</textarea>
+  <button class="copy-btn" onclick="copyScript('s4',this)">Copy Script</button>
+</div>
+
+<!-- ============================================================ -->
+<h2><span class="step-num">9</span> Test Your Game</h2>
+
+<ol>
+  <li>Press the <strong>Play button</strong> (triangle) at the top center of Unity</li>
+  <li>Click inside the Game window first — otherwise your keyboard input goes to Unity, not the game</li>
+  <li>Move with <strong>WASD</strong> or arrow keys</li>
+  <li>Jump with <strong>Spacebar</strong></li>
+  <li>Walk into a coin — it should disappear and the score should increase</li>
+  <li>Press <strong>M</strong> to toggle the menu</li>
+  <li>Press the <strong>Play button again</strong> to stop — any changes made during Play are lost, so always stop before editing</li>
+</ol>
+
+<div class="warn"><strong>Save often!</strong> Unity does not auto-save your scene. Use <code>Ctrl+S</code> (or <code>File &gt; Save Scene</code>) regularly. If Unity crashes, unsaved work is gone.</div>
+
+<!-- ============================================================ -->
+<hr>
+<h2>Common Errors &amp; Fixes</h2>
+
+<table>
+  <tr>
+    <th>What you see</th>
+    <th>Likely cause</th>
+    <th>Fix</th>
+  </tr>
+  <tr>
+    <td>Red error in Console, Play button does nothing</td>
+    <td>Compile error in a script (typo, missing semicolon, wrong spelling)</td>
+    <td>Click the red error — it jumps to the problem line. Check for missing <code>;</code> or a mistyped word.</td>
+  </tr>
+  <tr>
+    <td>Script won't attach to object (greyed out)</td>
+    <td>Class name doesn't match filename, or there's a compile error</td>
+    <td>Make sure the filename is exactly the same as the class name inside (e.g. file = <code>Coin.cs</code>, class = <code>public class Coin</code>). Fix any Console errors first.</td>
+  </tr>
+  <tr>
+    <td>Player falls through the floor</td>
+    <td>Floor Plane has no Collider, or Rigidbody is on the wrong object</td>
+    <td>Select the Plane — it should have a Mesh Collider by default. Make sure Rigidbody is on the Player, not the Plane.</td>
+  </tr>
+  <tr>
+    <td>Coins don't disappear when touched</td>
+    <td>Coin Collider doesn't have "Is Trigger" checked, or Player tag not set</td>
+    <td>Select the Coin, find its Collider in the Inspector, check <strong>Is Trigger</strong>. Then select Player and make sure the Tag dropdown shows <strong>Player</strong>.</td>
+  </tr>
+  <tr>
+    <td><code>NullReferenceException</code> when touching coin</td>
+    <td>ScoreManager script not in the scene, or Score Text / Win Text slots not filled</td>
+    <td>Check the Hierarchy for a ScoreManager object. Select it and make sure ScoreText and WinText are dragged into the Inspector slots.</td>
+  </tr>
+  <tr>
+    <td>Score text doesn't appear or shows an error</td>
+    <td>Unity 6: Text (TMP) was created instead of Legacy Text</td>
+    <td>Delete the Text object, then recreate it via <code>GameObject &gt; UI &gt; Legacy &gt; Text</code>. Re-assign it to the ScoreManager's Score Text slot.</td>
+  </tr>
+  <tr>
+    <td>Player can jump infinitely / keeps flying</td>
+    <td>Old version of script without the isGrounded fix</td>
+    <td>Make sure your PlayerMovement script includes <code>&amp;&amp; isGrounded</code> in the jump check AND the <code>OnCollisionEnter</code> method at the bottom.</td>
+  </tr>
+  <tr>
+    <td>Movement keys do nothing (Unity 6 only)</td>
+    <td>New Input System is active</td>
+    <td><code>Edit &gt; Project Settings &gt; Player &gt; Other Settings &gt; Active Input Handling</code> — set to <strong>Input Manager (Old)</strong> or <strong>Both</strong>.</td>
+  </tr>
+  <tr>
+    <td>Everything looks pink or black</td>
+    <td>Unity 6: Created a URP project instead of Built-In Render Pipeline</td>
+    <td>Start a new project using the <strong>3D (Built-In Render Pipeline)</strong> template.</td>
+  </tr>
+  <tr>
+    <td>Score shows leftover value when pressing Play again</td>
+    <td>Static variable holds value between sessions</td>
+    <td>The script already resets score in Start(). If you still see it, fully stop Play mode before pressing Play again.</td>
+  </tr>
+  <tr>
+    <td>Win text appears immediately at game start</td>
+    <td>WinText object was active (visible) in the scene before Play</td>
+    <td>The script calls <code>winText.SetActive(false)</code> in Start() — make sure the WinText slot is filled in the Inspector. Or manually uncheck the object in the Hierarchy before pressing Play.</td>
+  </tr>
+</table>
+
+<hr>
+<p style="text-align:center; color:#555; font-size:12px;">Unity Game Dev Class &mdash; William Almond &mdash; Olympic College</p>
+
+<script>
+function copyScript(id, btn) {
+  var ta = document.getElementById(id);
+  var text = ta.value;
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(function() { flash(btn); });
+  } else {
+    ta.select();
+    document.execCommand('copy');
+    flash(btn);
+  }
+}
+function flash(btn) {
+  btn.textContent = "Copied!";
+  btn.classList.add("copied");
+  setTimeout(function() { btn.textContent = "Copy Script"; btn.classList.remove("copied"); }, 2000);
+}
+</script>
+</body>
+</html>

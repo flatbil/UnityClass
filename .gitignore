@@ -1,0 +1,34 @@
+# Temp extraction folder (Claude Code working files)
+extracted_images/
+
+# Claude Code internal files
+.claude/
+
+# -----------------------------------------------
+# Unity project - generated/local files
+# -----------------------------------------------
+Collect Coins/Library/
+Collect Coins/Logs/
+Collect Coins/Temp/
+Collect Coins/obj/
+Collect Coins/Build/
+Collect Coins/Builds/
+Collect Coins/UserSettings/
+Collect Coins/.vs/
+
+# Auto-generated solution/project files
+Collect Coins/*.csproj
+Collect Coins/*.sln
+Collect Coins/*.slnx
+
+# -----------------------------------------------
+# Third-party Asset Store assets
+# Redistributing these may violate the Unity
+# Asset Store EULA — keep them local only.
+# -----------------------------------------------
+Collect Coins/Assets/ExplosionsUAS/
+Collect Coins/Assets/ExplosionsUAS.meta
+
+# OS files
+.DS_Store
+Thumbs.db
